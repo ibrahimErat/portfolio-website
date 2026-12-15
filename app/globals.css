@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --paper: #f7f8fb;
+  --ink: #1a1d3a;
+  --muted: #555a78;
+  --line: #d5d8e4;
+  --f2: #8a5a00;
+  --f2-bg: #fbe7b2;
+  --f3: #a5321a;
+  --f3-bg: #fbd5cb;
+  --f5: #0f5f7d;
+  --f5-bg: #c9e6f1;
+  --f7: #5d3a8c;
+  --f7-bg: #e2d6f2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #14162b;
+    --ink: #eef0fa;
+    --muted: #a9aecb;
+    --line: #33375a;
+    --f2: #f4cf72;
+    --f2-bg: #43371a;
+    --f3: #f7a792;
+    --f3-bg: #4a2722;
+    --f5: #8fd0e8;
+    --f5-bg: #17394a;
+    --f7: #cdb2f0;
+    --f7-bg: #372a54;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-bricolage);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+section {
+  scroll-margin-top: 1.5rem;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--f5);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.text-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Sieve grid */
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  font-size: clamp(0.65rem, 2.6vw, 0.85rem);
+  font-variant-numeric: tabular-nums;
+}
+.cell-one {
+  color: var(--muted);
+}
+.cell-prime {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+.cell-f2 { --c: var(--f2); --b: var(--f2-bg); --d: 0.3s; }
+.cell-f3 { --c: var(--f3); --b: var(--f3-bg); --d: 0.8s; }
+.cell-f5 { --c: var(--f5); --b: var(--f5-bg); --d: 1.3s; }
+.cell-f7 { --c: var(--f7); --b: var(--f7-bg); --d: 1.8s; }
+.cell-f2,
+.cell-f3,
+.cell-f5,
+.cell-f7 {
+  background: var(--b);
+  color: var(--c);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cell-f2,
+  .cell-f3,
+  .cell-f5,
+  .cell-f7 {
+    animation: sieve 0.5s var(--d) ease-out backwards;
+  }
+  @keyframes sieve {
+    from {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.bar-2 { background: var(--f2); }
+.bar-3 { background: var(--f3); }
+.bar-5 { background: var(--f5); }
+.bar-7 { background: var(--f7); }
+.tag-2 { background: var(--f2-bg); color: var(--f2); }
+.tag-3 { background: var(--f3-bg); color: var(--f3); }
+.tag-5 { background: var(--f5-bg); color: var(--f5); }
+.tag-7 { background: var(--f7-bg); color: var(--f7); }
+
+/* The CV is always black on white, because it is exported to PDF. */
+@page {
+  size: A4;
+  margin: 12mm 16mm;
+}
+.cv-sheet {
+  color-scheme: light;
+  background: #fff;
+  color: #1a1d3a;
+}
+@media print {
+  body {
+    background: #fff;
+  }
+}
