@@ -1,10 +1,12 @@
 // All text on the website lives here. Edit this file to change the content.
 
+import type { VisualName } from "@/components/project-visuals";
+
 export const profile = {
   name: "İbrahim Erat",
   role: "Final-year computer science student",
   intro:
-    "I build web and mobile applications and work with data in Python. This page shows four projects and what I did in each of them.",
+    "I’m İbrahim Erat, a computer science student in Warsaw. I\u00a0build web and mobile apps and work with data.",
   // Add an email address to show it in the Contact section and on the CV.
   email: "",
   github: "https://github.com/ibrahimErat",
@@ -20,18 +22,21 @@ export const about = [
 
 export type Project = {
   title: string;
-  period: string;
+  visual: VisualName;
+  year: string;
+  context: string;
   summary: string;
   details: string[];
   tags: string[];
   link?: string;
-  factor: 2 | 3 | 5 | 7;
 };
 
 export const projects: Project[] = [
   {
     title: "Library Borrowing System",
-    period: "2026, team of five, in progress",
+    visual: "library",
+    year: "2026",
+    context: "Team of five, in progress",
     summary:
       "A web application where students borrow and return books and librarians manage the collection.",
     details: [
@@ -41,11 +46,12 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "Flask", "SQLite", "pytest", "GitHub Actions", "Scrum"],
     link: "https://github.com/ibrahimErat/library-borrowing-system",
-    factor: 2,
   },
   {
     title: "Movie Browser for iOS",
-    period: "2023, individual practice project",
+    visual: "movies",
+    year: "2023",
+    context: "Individual practice project",
     summary:
       "An iPhone app for browsing films and series, modelled on the Netflix interface.",
     details: [
@@ -53,11 +59,12 @@ export const projects: Project[] = [
       "Saved titles are stored on the device with Core Data.",
     ],
     tags: ["Swift", "UIKit", "Core Data", "REST APIs"],
-    factor: 3,
   },
   {
     title: "Credit Card Fraud Detection",
-    period: "2023, individual",
+    visual: "fraud",
+    year: "2023",
+    context: "Individual project",
     summary:
       "A Random Forest model that looks for fraud in 284,807 card transactions, of which only 492 are fraudulent.",
     details: [
@@ -66,11 +73,12 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "pandas", "scikit-learn", "seaborn"],
     link: "https://github.com/ibrahimErat/-CreditCardFraudDetection",
-    factor: 5,
   },
   {
     title: "Wine Quality Prediction",
-    period: "2023, individual",
+    visual: "wine",
+    year: "2023",
+    context: "Individual project",
     summary:
       "A comparison of three models that predict from chemical measurements whether a wine scores above 5 for quality.",
     details: [
@@ -79,24 +87,25 @@ export const projects: Project[] = [
     ],
     tags: ["Python", "scikit-learn", "XGBoost"],
     link: "https://github.com/ibrahimErat/WineQualityPredictionMachine-Learning",
-    factor: 7,
   },
 ];
 
 export const education = [
-  { title: "Computer Science", note: "VIZJA University, Warsaw. Final year, 2026/2027" },
+  { title: "Computer Science", school: "VIZJA University, Warsaw", period: "Final year" },
 ];
 
 export const experience = [
   {
     title: "AI Developer Intern",
     company: "Moseiki App",
-    note: "May 2024 to March 2025, internship, remote",
+    period: "2024 to 2025",
+    note: "Internship, remote. May 2024 to March 2025",
   },
   {
     title: "Junior Software Engineer",
     company: "Cesa Yazılım",
-    note: "July 2022 to July 2024, freelance, Balıkesir, Türkiye",
+    period: "2022 to 2024",
+    note: "Freelance, Balıkesir, Türkiye. July 2022 to July 2024",
   },
 ];
 
