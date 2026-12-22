@@ -8,7 +8,7 @@ export const profile = {
   intro:
     "I’m İbrahim Erat, a computer science student in Warsaw. I\u00a0build web and mobile apps and work with data.",
   // Add an email address to show it in the Contact section and on the CV.
-  email: "",
+  email: "aideveloper80@gmail.com",
   github: "https://github.com/ibrahimErat",
   linkedin: "https://www.linkedin.com/in/ibrahim-e-bb48111a6/",
   cvFile: "/ibrahim-erat-cv.pdf",
