@@ -1,18 +1,101 @@
-import Image from "next/image";
-import libraryApp from "@/public/library-app.png";
-
 const panel = "aspect-[4/3] w-full overflow-hidden rounded-lg";
 
 function LibraryVisual() {
+  // One book is borrowed from the top shelf. The loan card shows the app's rules:
+  // 14 days to return, at most three active loans per member.
+  const shelves = [
+    {
+      y: 132,
+      books: [
+        { w: 22, h: 78, c: "fill-green" },
+        { w: 18, h: 88, c: "fill-sky" },
+        { w: 26, h: 70, c: "fill-paper" },
+        { w: 20, h: 92, c: "fill-wine" },
+        { w: 24, h: 0, c: "" }, // the borrowed book
+        { w: 19, h: 82, c: "fill-mint" },
+        { w: 23, h: 74, c: "fill-rose" },
+        { w: 17, h: 86, c: "fill-ink" },
+      ],
+    },
+    {
+      y: 252,
+      books: [
+        { w: 21, h: 84, c: "fill-rose" },
+        { w: 25, h: 76, c: "fill-mint" },
+        { w: 18, h: 90, c: "fill-ink" },
+        { w: 22, h: 72, c: "fill-sky" },
+        { w: 20, h: 86, c: "fill-green" },
+        { w: 26, h: 80, c: "fill-paper" },
+        { w: 19, h: 68, c: "fill-wine" },
+        { w: 21, h: 88, c: "fill-mint" },
+      ],
+    },
+  ];
   return (
-    <div className={`${panel} bg-marigold pt-[9%] pl-[9%]`}>
-      <Image
-        src={libraryApp}
-        alt="The book list of the library app, with available copies and buttons to borrow, edit and delete"
-        sizes="(min-width: 768px) 700px, 130vw"
-        className="w-[125%] max-w-none rounded-tl-md"
-      />
-    </div>
+    <svg
+      viewBox="0 0 400 300"
+      role="img"
+      aria-label="Drawing of a bookshelf with one book missing, next to a loan card for that book: due in 14 days, two of three loans used"
+      className={`${panel} bg-marigold`}
+    >
+      {shelves.map((shelf) => {
+        let x = 32;
+        return (
+          <g key={shelf.y}>
+            {shelf.books.map((book, i) => {
+              const left = x;
+              x += book.w + 3;
+              if (!book.h) return null;
+              return (
+                <g key={i}>
+                  <rect x={left} y={shelf.y - book.h} width={book.w} height={book.h} rx="2" className={book.c} />
+                  <rect
+                    x={left + 4}
+                    y={shelf.y - book.h + 12}
+                    width={book.w - 8}
+                    height="4"
+                    rx="2"
+                    className={book.c === "fill-paper" ? "fill-ink opacity-20" : "fill-paper opacity-60"}
+                  />
+                </g>
+              );
+            })}
+            <rect x="24" y={shelf.y} width="206" height="9" rx="2" className="fill-ink" />
+          </g>
+        );
+      })}
+
+      <g transform="rotate(5 312 150)">
+        <rect x="252" y="50" width="122" height="194" rx="10" className="fill-paper" />
+        <rect x="252" y="50" width="122" height="38" rx="10" className="fill-green" />
+        <rect x="252" y="76" width="122" height="12" className="fill-green" />
+        <text x="267" y="76" className="fill-paper text-[17px] font-semibold">
+          Loan
+        </text>
+        <rect x="267" y="104" width="22" height="34" rx="2" className="fill-coral" />
+        <rect x="298" y="110" width="58" height="7" rx="3.5" className="fill-ink" />
+        <rect x="298" y="124" width="38" height="6" rx="3" className="fill-ink opacity-30" />
+        <text x="267" y="168" className="fill-ink text-[14px]">
+          Due in
+        </text>
+        <text x="267" y="192" className="fill-ink text-[22px] font-semibold">
+          14 days
+        </text>
+        {[0, 1, 2].map((i) => (
+          <circle
+            key={i}
+            cx={275 + i * 22}
+            cy="221"
+            r="7"
+            strokeWidth="2"
+            className={i < 2 ? "fill-ink stroke-ink" : "fill-none stroke-ink"}
+          />
+        ))}
+        <text x="341" y="226" className="fill-ink text-[13px]">
+          2/3
+        </text>
+      </g>
+    </svg>
   );
 }
 
